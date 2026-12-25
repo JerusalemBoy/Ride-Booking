@@ -2,7 +2,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { Socket } from 'node:net';
 import './make-env.ts';
 
-/** Prepares the database and runs every backend service, the simulated drivers and the admin dashboard together. */
+/** Prepares the database and runs every backend service, the simulated drivers, the admin dashboard and the website together. */
 const { env, pool } = await import('@navuka/config');
 if (!env.DEMO_MODE) { console.error('Set DEMO_MODE=true in .env to run the demo.'); process.exit(1); }
 
@@ -22,7 +22,7 @@ await seed();
 await pool.end();
 
 const services: [string, string[]][] = [
-  ['api', ['run', '-s', 'api']], ['realtime', ['run', '-s', 'realtime']], ['dispatcher', ['run', '-s', 'dispatcher']], ['simulator', ['run', '-s', 'simulator']], ['admin', ['run', '-s', 'admin']],
+  ['api', ['run', '-s', 'api']], ['realtime', ['run', '-s', 'realtime']], ['dispatcher', ['run', '-s', 'dispatcher']], ['simulator', ['run', '-s', 'simulator']], ['admin', ['run', '-s', 'admin']], ['website', ['run', '-s', 'website']],
 ];
 const children: ChildProcess[] = [];
 let stopping = false;
@@ -39,6 +39,7 @@ process.on('SIGTERM', () => stop(0));
 console.log(`
 Navuka demo. Everything is simulated: drivers, positions, messages and payments.
   API          http://localhost:${env.API_PORT}/docs
+  Website      http://localhost:3001
   Admin        http://localhost:3000     superadmin@demo.navuka.example / navuka-demo
   Passenger    +91 90000 00001 (app: see README)
   Driver       +91 91000 00001 (app: see README)

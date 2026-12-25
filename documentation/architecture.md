@@ -5,6 +5,7 @@ flowchart LR
   P[Passenger app<br/>Flutter] --> API
   D[Driver app<br/>Flutter] --> API
   A[Admin dashboard<br/>Next.js] --> API
+  W[Public website<br/>Next.js] --> API
   P <--> RT[Realtime service<br/>Socket.IO]
   D <--> RT
   A <--> RT
@@ -63,6 +64,8 @@ A driver who gives up sends the ride back to `searching`. A ride can become `can
 
 **Outside services sit behind one file each.** Maps (`domain/maps.ts`), payments (`domain/payments.ts`) and messages (`domain/notify.ts`). Demo mode uses simulations. Without demo mode and without a provider, the API says plainly that the service is not configured.
 
+**The website holds no data.** Its server reads cities, prices and fares from the API, so a price or a closed vehicle type changes on the site within a minute. Fares are offered between listed places only, and each route is kept for a day, so that visitors cannot run up a bill with a map provider. Driver sign-up uses the same endpoints as the driver app.
+
 ## Database
 
 PostgreSQL 16 with PostGIS, in `database/migrations`:
@@ -74,6 +77,7 @@ PostgreSQL 16 with PostGIS, in `database/migrations`:
 | 003 Rides | Promotions, quotes, rides, stops, transitions, history, offers, track points, messages, shared trips, ratings, blocks, incidents, support |
 | 004 Money and messages | Payments, gateway events, refunds, cancellation charges, driver earnings, payouts, referrals, notifications |
 | 005 Compliance | The rules that decide whether a driver may go online |
+| 006 Website | Messages sent from the website |
 
 A country row holds its currency, phone format, languages, emergency number, and surge and commission limits. A city row holds its time zone, boundary, vehicle types and prices. So opening a city is data, not code. France and Germany exist as rows and are switched off.
 

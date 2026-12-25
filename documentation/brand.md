@@ -15,4 +15,4 @@ A web search on 25 December 2026 found no ride company with this name. That is n
 
 **Voice:** short sentences. Say what happens and what it costs. Never suggest that the app has done something it has not, above all in an emergency.
 
-The icon is drawn by `scripts/make-app-icons.py`.
+The icon is drawn by `scripts/make-app-icons.py`. The website's vehicles and city are original drawings in `apps/website/src/components`.
