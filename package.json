@@ -24,6 +24,7 @@
     "simulator": "tsx services/simulator/src/index.ts",
     "admin": "npm run dev -w @navuka/admin",
     "demo": "tsx scripts/demo.ts",
+    "apps": "tsx scripts/apps.ts",
     "openapi": "tsx scripts/export-openapi.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w @navuka/admin",
     "test": "vitest run --root .",
