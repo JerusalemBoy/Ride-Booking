@@ -1,0 +1,49 @@
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env: { POSTGRES_USER: navuka, POSTGRES_PASSWORD: navuka, POSTGRES_DB: navuka_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U navuka" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build -w @navuka/admin
+  apps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        dir: [packages/mobile_core, apps/passenger, apps/driver]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: 3.50.4, channel: stable, cache: true }
+      - run: flutter pub get
+        working-directory: packages/mobile_core
+      - run: flutter pub get && flutter analyze && flutter test
+        working-directory: ${{ matrix.dir }}
+      - run: flutter build apk --debug
+        if: matrix.dir != 'packages/mobile_core'
+        working-directory: ${{ matrix.dir }}

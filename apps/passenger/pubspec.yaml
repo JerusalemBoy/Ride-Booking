@@ -1,0 +1,23 @@
+name: navuka_passenger
+description: Book bikes, autos and cars, and follow the trip.
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.12.0
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  latlong2: ^0.10.1
+  material_ui: ^1.1.0
+  navuka_core:
+    path: ../../packages/mobile_core
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  http: ^1.7.0
+  shared_preferences: ^2.5.6
+flutter:
+  uses-material-design: true

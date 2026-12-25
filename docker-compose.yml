@@ -1,0 +1,15 @@
+# Local database and cache for development. The passwords here are for a computer that nobody else can reach.
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment: { POSTGRES_USER: navuka, POSTGRES_PASSWORD: navuka, POSTGRES_DB: navuka }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./infrastructure/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U navuka"], interval: 3s, retries: 20 }
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
+volumes:
+  postgres:

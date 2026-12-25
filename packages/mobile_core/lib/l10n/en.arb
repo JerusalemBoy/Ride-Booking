@@ -1,0 +1,742 @@
+{
+  "@@locale": "en",
+  "appPassenger": "Navuka",
+  "appDriver": "Navuka Driver",
+  "demoBanner": "Demonstration: rides and payments are simulated.",
+  "retry": "Try again",
+  "cancel": "Cancel",
+  "close": "Close",
+  "save": "Save",
+  "done": "Done",
+  "add": "Add",
+  "remove": "Remove",
+  "next": "Next",
+  "skip": "Skip",
+  "offline": "No connection. Check your network and try again.",
+  "unexpected": "Something went wrong. Try again.",
+  "onboardTitle1": "Go anywhere in the city",
+  "onboardBody1": "Book a bike, an auto or a car in a few taps.",
+  "onboardTitle2": "Know the fare first",
+  "onboardBody2": "See every charge before you book. The fare you agree to is the fare you pay, plus any extra waiting.",
+  "onboardTitle3": "Travel with care",
+  "onboardBody3": "Check the plate, give your code only when you are in, and share your trip with someone you trust.",
+  "getStarted": "Get started",
+  "signInTitle": "Enter your phone number",
+  "signInBody": "We send a code to confirm it is you.",
+  "signInEmailTitle": "Enter your email",
+  "phone": "Phone number",
+  "email": "Email",
+  "useEmail": "Use email instead",
+  "usePhone": "Use phone instead",
+  "sendCode": "Send code",
+  "codeTitle": "Enter the code",
+  "codeSentTo": "Sent to {destination}",
+  "@codeSentTo": {
+    "placeholders": {
+      "destination": {
+        "type": "Object"
+      }
+    }
+  },
+  "code": "6-digit code",
+  "demoCode": "Demonstration: no message was sent. Your code is {code}.",
+  "@demoCode": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  },
+  "verify": "Continue",
+  "changeDestination": "Change number or email",
+  "demoAccounts": "Demonstration accounts",
+  "yourName": "What should we call you?",
+  "fullName": "Full name",
+  "signOut": "Sign out",
+  "navHome": "Home",
+  "navTrips": "Trips",
+  "navEarnings": "Earnings",
+  "navAccount": "Account",
+  "pickup": "Pickup",
+  "destination": "Destination",
+  "whereTo": "Where to?",
+  "pickupFrom": "Pickup from",
+  "useCurrentLocation": "Use my current location",
+  "locationDenied": "Location is off for this app. Turn it on in settings, or search for a pickup point.",
+  "outsideArea": "We do not operate there yet. Choose a pickup point in Bengaluru.",
+  "searchPlace": "Search for a place",
+  "noPlaces": "No places found. Try another name, or choose a point on the map.",
+  "chooseOnMap": "Choose on the map",
+  "moveMap": "Move the map to place the pin",
+  "usePoint": "Use this point",
+  "addStop": "Add a stop",
+  "stopN": "Stop {n}",
+  "@stopN": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "savedPlaces": "Saved places",
+  "recentPlaces": "Recent",
+  "seeFares": "See fares",
+  "chooseRide": "Choose a ride",
+  "seatsN": "{n, plural, =1{1 seat} other{{n} seats}}",
+  "@seatsN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesAway": "{n} min away",
+  "@minutesAway": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "noneNearby": "None nearby now",
+  "tripMinutes": "{n} min trip",
+  "@tripMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "electric": "Electric",
+  "simulatedRoute": "Demonstration route. It does not follow real roads.",
+  "fareDetails": "Fare details",
+  "fareBase": "Base fare",
+  "fareDistance": "Distance",
+  "fareTime": "Time",
+  "fareMinimum": "Minimum fare top-up",
+  "fareSurge": "Peak hours ({x}x)",
+  "@fareSurge": {
+    "placeholders": {
+      "x": {
+        "type": "Object"
+      }
+    }
+  },
+  "fareWaiting": "Waiting",
+  "fareBooking": "Booking fee",
+  "fareDiscount": "Discount {code}",
+  "@fareDiscount": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  },
+  "fareTax": "Tax ({percent}%)",
+  "@fareTax": {
+    "placeholders": {
+      "percent": {
+        "type": "Object"
+      }
+    }
+  },
+  "fareDues": "Earlier cancellation fee",
+  "fareCredit": "Navuka credit",
+  "fareRounding": "Rounding",
+  "fareTotal": "You pay",
+  "waitingPolicy": "{free} minutes of waiting are free, then {amount} a minute.",
+  "@waitingPolicy": {
+    "placeholders": {
+      "free": {
+        "type": "Object"
+      },
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "cancelPolicy": "Cancelling is free until {minutes} minutes after a driver accepts. After that it costs {percent}% of the fare, at most {max}.",
+  "@cancelPolicy": {
+    "placeholders": {
+      "minutes": {
+        "type": "Object"
+      },
+      "percent": {
+        "type": "Object"
+      },
+      "max": {
+        "type": "Object"
+      }
+    }
+  },
+  "payWith": "Pay with",
+  "cash": "Cash",
+  "upi": "UPI",
+  "card": "Card",
+  "wallet": "Wallet",
+  "promoCode": "Promo code",
+  "apply": "Apply",
+  "promoApplied": "{code} applied",
+  "@promoApplied": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  },
+  "offers": "Offers",
+  "noOffers": "No offers for you right now.",
+  "now": "Now",
+  "schedule": "Schedule",
+  "scheduledFor": "For {time}",
+  "@scheduledFor": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "scheduleRule": "Choose a time from 30 minutes to 7 days ahead.",
+  "bookName": "Book {name}, {fare}",
+  "@bookName": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "fare": {
+        "type": "Object"
+      }
+    }
+  },
+  "scheduleName": "Schedule {name}, {fare}",
+  "@scheduleName": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "fare": {
+        "type": "Object"
+      }
+    }
+  },
+  "fareExpired": "These fares have expired.",
+  "refreshFares": "Refresh fares",
+  "parcelTitle": "Who receives the parcel?",
+  "recipientName": "Recipient name",
+  "recipientPhone": "Recipient phone",
+  "parcelWhat": "What is in it?",
+  "parcelRule": "Do not send cash, medicine, liquids, animals or anything dangerous.",
+  "stRequested": "Ride scheduled",
+  "stSearching": "Finding a driver",
+  "stAssigned": "Driver assigned",
+  "stApproaching": "Your driver is on the way",
+  "stArrived": "Your driver is here",
+  "stVerified": "Code checked",
+  "stStarted": "On the way",
+  "stCompleted": "You have arrived",
+  "stPaymentDue": "Payment due",
+  "stPaid": "Paid",
+  "stCancelled": "Cancelled",
+  "stDisputed": "Under review",
+  "stRefunded": "Refunded",
+  "searchingBody": "We ask the nearest drivers first and widen the search if they are busy.",
+  "scheduledBody": "We start looking for a driver 15 minutes before your pickup time.",
+  "etaPickup": "Arrives in about {n} min",
+  "@etaPickup": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "etaDropoff": "About {n} min to go",
+  "@etaDropoff": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "simulatedPosition": "Simulated position",
+  "yourCode": "Your trip code",
+  "codeAdvice": "Tell the driver only after you check the plate and get in.",
+  "message": "Message",
+  "messages": "Messages",
+  "typeMessage": "Write a message",
+  "send": "Send",
+  "noMessages": "No messages yet. Your phone number stays private.",
+  "shareTrip": "Share trip",
+  "linkCopied": "Link copied. Paste it in a message to someone you trust. It works until an hour after the trip.",
+  "safety": "Safety",
+  "sosTitle": "Emergency help",
+  "sosWhat": "Navuka cannot call the police or an ambulance for you. In danger, call {number} yourself first.",
+  "@sosWhat": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      }
+    }
+  },
+  "callNumber": "Call {number}",
+  "@callNumber": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      }
+    }
+  },
+  "sosAlert": "Alert Navuka support",
+  "sosSent": "Navuka support can see your alert. No emergency service was contacted.",
+  "sosContacts": "Messages sent to your emergency contacts: {n}.",
+  "@sosContacts": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "sosContactsDemo": "Demonstration: messages to {n} emergency contacts were simulated, not sent.",
+  "@sosContactsDemo": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "reportProblem": "Report a problem",
+  "reportWhat": "What happened?",
+  "reportSent": "Report sent to Navuka support.",
+  "blockDriver": "Block this driver",
+  "blockedDone": "You will not be matched with this driver again.",
+  "cancelRide": "Cancel ride",
+  "cancelFree": "Cancelling is free now.",
+  "cancelFee": "Cancelling now costs {amount}. We add it to your next fare, and it goes to the driver.",
+  "@cancelFee": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "keepRide": "Keep ride",
+  "reasonPlans": "My plans changed",
+  "reasonWait": "The wait is too long",
+  "reasonMistake": "I booked by mistake",
+  "reasonDriver": "The driver asked me to",
+  "noDriverFound": "No driver was free nearby. You have not been charged.",
+  "bookAgain": "Book again",
+  "payCashBody": "Pay {amount} to the driver in cash. The driver confirms it.",
+  "@payCashBody": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "payNow": "Pay {amount}",
+  "@payNow": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "payFailed": "The last payment did not go through. You were not charged.",
+  "switchCash": "Pay in cash instead",
+  "gatewayTitle": "Simulated payment",
+  "gatewayBody": "No money moves. Choose what the bank should answer.",
+  "gatewayApprove": "Approve payment",
+  "gatewayDecline": "Decline payment",
+  "paidWith": "Paid with {method}",
+  "@paidWith": {
+    "placeholders": {
+      "method": {
+        "type": "Object"
+      }
+    }
+  },
+  "rateDriver": "How was your ride with {name}?",
+  "@rateDriver": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "ratePassenger": "How was your passenger?",
+  "starsN": "{n} of 5 stars",
+  "@starsN": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "reviewOptional": "Anything to add? (optional)",
+  "submitRating": "Send rating",
+  "ratingThanks": "Thank you. Your rating is saved.",
+  "receipt": "Receipt",
+  "rideCode": "Ride {code}",
+  "@rideCode": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  },
+  "problemFare": "Question this fare",
+  "disputeBody": "Tell us what is wrong. We read it and answer here.",
+  "disputeSent": "Sent. The ride is under review.",
+  "tabUpcoming": "Upcoming",
+  "tabActive": "Active",
+  "tabCompleted": "Completed",
+  "tabCancelled": "Cancelled",
+  "noTripsUpcoming": "No scheduled rides.",
+  "noTripsActive": "No ride under way.",
+  "noTripsCompleted": "Your finished rides appear here.",
+  "noTripsCancelled": "No cancelled rides.",
+  "loadMore": "Show more",
+  "language": "Language",
+  "payments": "Payments",
+  "noPayments": "No payments yet.",
+  "creditBalance": "Navuka credit: {amount}. It is used on your next ride.",
+  "@creditBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "emergencyContacts": "Emergency contacts",
+  "contactsBody": "We message these people when you raise an SOS. Add up to three.",
+  "notifications": "Notifications",
+  "noNotifications": "Nothing new.",
+  "notificationSettings": "Notification settings",
+  "prefPush": "Push notifications",
+  "prefSms": "Text messages",
+  "prefEmail": "Email",
+  "prefMarketing": "Offers and news",
+  "help": "Help",
+  "helpBody": "Ask a question or make a complaint. We answer here.",
+  "subject": "Subject",
+  "details": "Details",
+  "sendRequest": "Send request",
+  "requestSent": "Sent. We answer here.",
+  "question": "Question",
+  "complaint": "Complaint",
+  "answered": "Answered",
+  "waitingAnswer": "Waiting for an answer",
+  "blockedDrivers": "Blocked drivers",
+  "noBlocked": "You have not blocked anyone.",
+  "unblock": "Unblock",
+  "addPlace": "Add a place",
+  "placeLabel": "Name, such as Home or Work",
+  "noSaved": "Save places you go to often.",
+  "deleteAccount": "Delete account",
+  "deleteBody": "This removes your name, contact details and saved places for good. Ride and payment records stay without your name, as the law requires.",
+  "ntRideConfirmed": "Your ride {code} is booked.",
+  "@ntRideConfirmed": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  },
+  "ntDriverAssigned": "A driver accepted your ride.",
+  "ntDriverArrived": "Your driver is at the pickup point.",
+  "ntRideStarted": "Your trip has started.",
+  "ntRideCompleted": "Your trip is complete. The fare is {amount}.",
+  "@ntRideCompleted": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "ntRideCancelled": "Ride {code} was cancelled.",
+  "@ntRideCancelled": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  },
+  "ntReassigning": "Your driver could not come. We are finding another.",
+  "ntPayment": "Payment of {amount} received.",
+  "@ntPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "ntRefund": "{amount} was refunded.",
+  "@ntRefund": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "ntDriverApproved": "You are approved. You can go online.",
+  "ntDriverRejected": "Your application needs changes: {note}",
+  "@ntDriverRejected": {
+    "placeholders": {
+      "note": {
+        "type": "Object"
+      }
+    }
+  },
+  "ntDriverSuspended": "Your account is suspended: {note}",
+  "@ntDriverSuspended": {
+    "placeholders": {
+      "note": {
+        "type": "Object"
+      }
+    }
+  },
+  "ntDocRejected": "A document needs changes: {note}",
+  "@ntDocRejected": {
+    "placeholders": {
+      "note": {
+        "type": "Object"
+      }
+    }
+  },
+  "ntDocExpiring": "A document expires on {date}. Upload a new one.",
+  "@ntDocExpiring": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "ntDispute": "Your fare question was answered: {note}",
+  "@ntDispute": {
+    "placeholders": {
+      "note": {
+        "type": "Object"
+      }
+    }
+  },
+  "ntPayoutPaid": "Your withdrawal of {amount} is paid.",
+  "@ntPayoutPaid": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "ntPayoutRejected": "Your withdrawal of {amount} was declined. The money is back in your balance.",
+  "@ntPayoutRejected": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "drRegisterTitle": "Tell us about you and your vehicle",
+  "city": "City",
+  "plate": "Registration number",
+  "make": "Make",
+  "model": "Model",
+  "colour": "Colour",
+  "electricVehicle": "Electric vehicle",
+  "useVehicleFor": "Use it for",
+  "permitUntil": "Permit valid until",
+  "chooseDate": "Choose a date",
+  "required": "Fill this in",
+  "chooseOne": "Choose at least one",
+  "saveContinue": "Save and continue",
+  "documents": "Documents",
+  "documentsBody": "Upload each document as a clear photo or PDF, up to 5 MB. We review them before you can drive.",
+  "upload": "Upload",
+  "replace": "Replace",
+  "docNumber": "Document number",
+  "docNumberHint": "We keep only the last four characters.",
+  "expiresOn": "Valid until",
+  "chooseFile": "Choose file",
+  "docMissing": "Not uploaded",
+  "docPending": "Waiting for review",
+  "docApproved": "Approved",
+  "docRejected": "Needs changes: {note}",
+  "@docRejected": {
+    "placeholders": {
+      "note": {
+        "type": "Object"
+      }
+    }
+  },
+  "optional": "Optional",
+  "vsPending": "We are reviewing your application",
+  "vsPendingBody": "You can go online as soon as it is approved. We tell you here.",
+  "vsIncomplete": "Finish your documents",
+  "vsRejected": "Your application needs changes",
+  "vsSuspended": "Your account is suspended",
+  "vsExpired": "A document or permit needs renewal",
+  "openDocuments": "Open documents",
+  "goOnline": "Go online",
+  "goOffline": "Go offline",
+  "youAreOnline": "You are online",
+  "youAreOffline": "You are offline",
+  "waitingRequests": "Requests near you appear here.",
+  "offlineBody": "Go online to receive requests. We use your location only while you are online.",
+  "demoGps": "Demonstration: the app moves your position along the route for you.",
+  "newRequest": "New {category} request",
+  "@newRequest": {
+    "placeholders": {
+      "category": {
+        "type": "Object"
+      }
+    }
+  },
+  "youEarn": "You earn {amount}",
+  "@youEarn": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "pickupAway": "{km} km to pickup, about {n} min",
+  "@pickupAway": {
+    "placeholders": {
+      "km": {
+        "type": "Object"
+      },
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "tripLength": "{km} km trip",
+  "@tripLength": {
+    "placeholders": {
+      "km": {
+        "type": "Object"
+      }
+    }
+  },
+  "secondsLeft": "{n} seconds left",
+  "@secondsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "accept": "Accept",
+  "decline": "Decline",
+  "goToPickup": "Go to pickup",
+  "waitPassenger": "Wait for the passenger",
+  "startTripTitle": "Code is right. Start the trip.",
+  "goToDestination": "Go to the destination",
+  "navigate": "Navigate",
+  "arrived": "I have arrived",
+  "askCode": "Ask the passenger for their 4-digit code",
+  "checkCode": "Check code",
+  "startTrip": "Start trip",
+  "completeTrip": "Complete trip",
+  "collectCash": "Collect {amount} in cash",
+  "@collectCash": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "cashReceived": "Cash received",
+  "passengerPaysApp": "The passenger pays in the app. You can take the next ride.",
+  "giveUpRide": "I cannot do this ride",
+  "giveUpBody": "We look for another driver. Choose a reason.",
+  "rsVehicle": "Vehicle problem",
+  "rsReach": "I cannot reach the pickup",
+  "rsPersonal": "Personal emergency",
+  "rsNoShow": "Passenger did not come",
+  "rsOther": "Another reason",
+  "rideLost": "This ride was cancelled.",
+  "today": "Today",
+  "thisWeek": "This week",
+  "thisMonth": "This month",
+  "tripsTodayN": "Trips today: {n}",
+  "@tripsTodayN": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "balance": "Balance",
+  "balanceBody": "Your share of fares, less cash you collected.",
+  "withdraw": "Withdraw {amount}",
+  "@withdraw": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "withdrawOpen": "{amount} is on its way. Finance is reviewing it.",
+  "@withdrawOpen": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "withdrawDemo": "Demonstration: withdrawals are simulated. No money moves.",
+  "linkAccount": "Link a simulated bank account",
+  "last7Days": "Last 7 days",
+  "transactions": "Transactions",
+  "noTransactions": "Your earnings appear here after your first trip.",
+  "kFare": "Fare",
+  "kCommission": "Commission",
+  "kCash": "Cash you collected",
+  "kCancelFee": "Cancellation fee",
+  "kBonus": "Bonus",
+  "kSubscription": "Subscription",
+  "kPayout": "Withdrawal",
+  "kAdjustment": "Adjustment",
+  "noTrips": "No trips yet.",
+  "vehicle": "Vehicle",
+  "editDetails": "Change details",
+  "editWarning": "Changing your details takes you offline until we approve them again.",
+  "reportIncident": "Report an incident",
+  "forPassenger": "Passenger: {name}",
+  "@forPassenger": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "parcelFor": "Parcel for {name}: {what}",
+  "@parcelFor": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "what": {
+        "type": "Object"
+      }
+    }
+  },
+  "newDriver": "New driver",
+  "nearbyVehicles": "Vehicles near you: {n}",
+  "@nearbyVehicles": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "mapLabel": "Map",
+  "useOffer": "Use {code}",
+  "@useOffer": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  }
+}

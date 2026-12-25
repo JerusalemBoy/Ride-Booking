@@ -1,0 +1,46 @@
+{
+  "name": "navuka",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/shared",
+    "packages/config",
+    "services/*",
+    "apps/admin",
+    "tests"
+  ],
+  "scripts": {
+    "setup": "tsx scripts/make-env.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset": "tsx scripts/migrate.ts --reset && tsx scripts/seed.ts",
+    "api": "tsx services/api/src/server.ts",
+    "dispatcher": "tsx services/api/src/dispatcher.ts",
+    "realtime": "tsx services/realtime/src/server.ts",
+    "simulator": "tsx services/simulator/src/index.ts",
+    "admin": "npm run dev -w @navuka/admin",
+    "demo": "tsx scripts/demo.ts",
+    "apps": "tsx scripts/apps.ts",
+    "openapi": "tsx scripts/export-openapi.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w @navuka/admin",
+    "test": "vitest run --root .",
+    "test:unit": "vitest run --root . tests/unit",
+    "test:integration": "vitest run --root . tests/integration"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "concurrently": "^10.1.0",
+    "playwright": "1.61",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  }
+}
