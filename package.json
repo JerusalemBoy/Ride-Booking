@@ -11,6 +11,7 @@
     "packages/config",
     "services/*",
     "apps/admin",
+    "apps/website",
     "tests"
   ],
   "scripts": {
@@ -23,10 +24,12 @@
     "realtime": "tsx services/realtime/src/server.ts",
     "simulator": "tsx services/simulator/src/index.ts",
     "admin": "npm run dev -w @navuka/admin",
+    "website": "npm run dev -w @navuka/website",
     "demo": "tsx scripts/demo.ts",
     "apps": "tsx scripts/apps.ts",
     "openapi": "tsx scripts/export-openapi.ts",
-    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w @navuka/admin",
+    "check:website": "tsx scripts/check-website.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w @navuka/admin && npm run typecheck -w @navuka/website",
     "test": "vitest run --root .",
     "test:unit": "vitest run --root . tests/unit",
     "test:integration": "vitest run --root . tests/integration"
@@ -36,6 +39,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
+    "axe-core": "^4.14.1",
     "concurrently": "^10.1.0",
     "playwright": "1.61",
     "socket.io-client": "^4.8.4",

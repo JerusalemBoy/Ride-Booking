@@ -16,6 +16,7 @@ import './routes/account.ts';
 import './routes/passenger.ts';
 import './routes/driver.ts';
 import './routes/admin.ts';
+import './routes/public.ts';
 if (env.DEMO_MODE) await import('./routes/demo.ts');
 
 const limiter = (name: string, perMinute: number) => rateLimit({
@@ -40,7 +41,8 @@ export function createApp(): Express {
   });
 
   app.use(limiter('all', env.RATE_LIMIT_PER_MINUTE));
-  app.use('/auth', limiter('auth', Math.max(10, Math.floor(env.RATE_LIMIT_PER_MINUTE / 10))));
+  app.use('/v1/auth', limiter('auth', Math.max(10, Math.floor(env.RATE_LIMIT_PER_MINUTE / 10))));
+  app.use('/v1/public/enquiries', limiter('enquiries', Math.max(5, Math.floor(env.RATE_LIMIT_PER_MINUTE / 30))));
   // The signature covers the exact bytes, so this route reads the raw body before the JSON parser.
   app.post('/webhooks/simulated', express.raw({ type: '*/*', limit: '100kb' }), async (req, res) => {
     res.json({ data: { result: await handleWebhook(req.body as Buffer, String(req.headers['x-navuka-signature'] ?? '')) } });

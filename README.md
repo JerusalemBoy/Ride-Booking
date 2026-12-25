@@ -1,11 +1,12 @@
 # Navuka
 
-A ride-booking platform for bikes, autos, cars and parcels: a passenger app, a driver app, an admin dashboard and the backend behind them. It starts with Bengaluru and is built so that other cities, countries, currencies and languages are settings.
+A ride-booking platform for bikes, autos, cars and parcels: a passenger app, a driver app, an admin dashboard, a public website and the backend behind them. It starts with Bengaluru and is built so that other cities, countries, currencies and languages are settings.
 
 **This is a working demonstration, not a service ready for the public.** Drivers, positions, roads, messages, payments and payouts are simulated and labelled as such. It has no licence or legal approval. See [what is left](documentation/roadmap.md).
 
 ![Passenger app](documentation/images/passenger.png)
 ![Driver app](documentation/images/driver.png)
+![Website](documentation/images/website.png)
 
 ## Run it
 
@@ -14,7 +15,7 @@ You need Node.js 22, Docker, and Flutter 3.44 or newer for the two apps. No acco
 ```bash
 npm install
 docker compose up -d postgres redis
-npm run demo        # database, sample data, backend, simulated drivers, admin dashboard
+npm run demo        # database, sample data, backend, simulated drivers, admin dashboard, website
 npm run apps        # in a second terminal: both apps in a browser
 ```
 
@@ -22,6 +23,7 @@ npm run apps        # in a second terminal: both apps in a browser
 | --- | --- | --- |
 | Passenger | http://localhost:5001 | Tap a demonstration account, such as Asha |
 | Driver | http://localhost:5002 | Tap a demonstration account, such as Arjun |
+| Website | http://localhost:3001 | No sign-in. The fare finder and forms use the same backend |
 | Admin | http://localhost:3000 | `superadmin@demo.navuka.example`, password `navuka-demo` |
 | API documents | http://localhost:4000/docs | |
 
@@ -36,6 +38,7 @@ Sign-in codes appear on the screen, because the demonstration sends no messages.
 | Command | What it does |
 | --- | --- |
 | `npm test` | All backend tests |
+| `npm run check:website` | Visits every page of the running website and fills in its forms. First run `npx playwright install chromium` |
 | `npm run typecheck` | Checks the TypeScript code |
 | `npm run db:reset` | **Empties the database** and loads the sample data again |
 | `npm run apps -- --build` | Builds the apps again after a change |
@@ -46,7 +49,7 @@ Sign-in codes appear on the screen, because the demonstration sends no messages.
 ```
 apps/passenger, apps/driver   Flutter apps
 apps/admin                    Admin dashboard (Next.js)
-apps/website                  Public website, not built yet
+apps/website                  Public website (Next.js)
 services/api                  REST API and ride dispatcher
 services/realtime             Live updates (Socket.IO)
 services/simulator            Simulated drivers

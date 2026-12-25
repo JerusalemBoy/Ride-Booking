@@ -1,17 +1,32 @@
 import { env, one, pool, rows } from '@navuka/config';
 import { roughEtaSeconds, type LatLng } from '@navuka/shared';
 import { ApiError, badRequest } from '../lib/errors.ts';
-import { calculateFare, type FareBreakdown } from './fare.ts';
+import { calculateFare, type FareBreakdown, type PromotionRule } from './fare.ts';
 import { maps } from './maps.ts';
-import { currentSurge, openCategories, revenueModelEnabled, usablePromotion } from './pricing.ts';
+import { currentSurge, openCategories, revenueModelEnabled, usablePromotion, type OpenCategory } from './pricing.ts';
 
 export interface Stop extends LatLng { address: string }
 export interface QuoteOption { rule_id: string; fare: FareBreakdown; duration_seconds: number }
 
-export async function cityAt(p: LatLng): Promise<{ id: string; country_code: string; currency: string; round_to: number } | undefined> {
+export interface PricedCity { id: string; country_code: string; currency: string; round_to: number }
+
+export async function cityAt(p: LatLng): Promise<PricedCity | undefined> {
   return one(pool, `SELECT c.id, c.country_code, co.currency, power(10, co.currency_exponent)::int AS round_to
     FROM service_areas a JOIN cities c ON c.id = a.city_id JOIN countries co ON co.code = c.country_code
     WHERE a.is_active AND c.is_active AND co.is_active AND ST_Covers(a.boundary, ST_MakePoint($2, $1)::geography) LIMIT 1`, [p.lat, p.lng]);
+}
+
+/** The fare for every vehicle type that can make the trip. Quotes and the website both use it, so they cannot disagree. */
+export async function priceTrip(city: PricedCity, metres: number, intercity: boolean, o: { surge: number; promotion?: PromotionRule | null; duesMinor?: number; creditMinor?: number }): Promise<{ category: OpenCategory; duration: number; fare: FareBreakdown }[]> {
+  const categories = (await openCategories(pool, city.id)).filter((c) => (c.service === 'intercity') === intercity);
+  if (!categories.length) {
+    throw badRequest(intercity ? 'DESTINATION_OUTSIDE_AREA' : 'NO_SERVICE_HERE', intercity ? 'This destination is outside our service area.' : 'No vehicle type is available here.');
+  }
+  return Promise.all(categories.map(async (category) => {
+    const duration = Math.round((metres / 1000 / category.avg_kmph) * 3600);
+    const commissionEnabled = await revenueModelEnabled(pool, 'commission', city.id, category.code);
+    return { category, duration, fare: calculateFare({ rule: category.rule, distanceMetres: metres, durationSeconds: duration, roundTo: city.round_to, commissionEnabled, ...o }) };
+  }));
 }
 
 export async function createQuote(passengerId: string, input: { stops: Stop[]; scheduled_for?: string; promo_code?: string }) {
@@ -37,10 +52,7 @@ export async function createQuote(passengerId: string, input: { stops: Stop[]; s
       WHERE passenger_id = $1 AND currency = $2 AND billed_ride_id IS NULL AND collected_at IS NULL AND waived_at IS NULL) AS dues
     FROM passengers WHERE user_id = $1`, [passengerId, city.currency]);
 
-  const categories = (await openCategories(pool, city.id)).filter((c) => (c.service === 'intercity') === intercity);
-  if (!categories.length) {
-    throw badRequest(intercity ? 'DESTINATION_OUTSIDE_AREA' : 'NO_SERVICE_HERE', intercity ? 'This destination is outside our service area.' : 'No vehicle type is available here.');
-  }
+  const priced = await priceTrip(city, route.distanceMetres, intercity, { surge, promotion, duesMinor: me!.dues, creditMinor: me!.credit_minor });
   const near = await rows<{ category_code: string; metres: number }>(pool, `
     SELECT l.category_code, min(ST_Distance(dl.position, ST_MakePoint($2, $1)::geography)) AS metres
     FROM driver_locations dl JOIN drivers d ON d.user_id = dl.driver_id AND d.is_online
@@ -51,13 +63,7 @@ export async function createQuote(passengerId: string, input: { stops: Stop[]; s
 
   const options: Record<string, QuoteOption> = {};
   const view = [];
-  for (const c of categories) {
-    const duration = Math.round((route.distanceMetres / 1000 / c.avg_kmph) * 3600);
-    const fare = calculateFare({
-      rule: c.rule, distanceMetres: route.distanceMetres, durationSeconds: duration, surge, promotion,
-      duesMinor: me!.dues, creditMinor: me!.credit_minor, roundTo: city.round_to,
-      commissionEnabled: await revenueModelEnabled(pool, 'commission', city.id, c.code),
-    });
+  for (const { category: c, duration, fare } of priced) {
     options[c.code] = { rule_id: c.rule.id, fare, duration_seconds: duration };
     const metres = near.find((n) => n.category_code === c.code)?.metres;
     view.push({

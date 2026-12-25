@@ -6,6 +6,7 @@ import { filePath } from '../lib/files.ts';
 import { idParams, pageQuery, Paged, route, type Ctx } from '../lib/route.ts';
 import { announce, cancelRide, listRides, lockRide, rideView } from '../domain/rides.ts';
 import { notify } from '../domain/notify.ts';
+import { announceAnswer } from './public.ts';
 
 type AnyCtx = Pick<Ctx<unknown, unknown, unknown>, 'user' | 'req'>;
 const audit = (db: Db, ctx: AnyCtx, action: string, type: string, id: string, details: unknown = {}) =>
@@ -31,7 +32,7 @@ route({ method: 'get', path: '/admin/overview', tag: 'Analytics', auth: 'admin',
     (SELECT count(*) FROM rides WHERE completed_at IS NOT NULL) AS rides_completed,
     (SELECT count(*) FROM rides WHERE status = 'cancelled') AS rides_cancelled,
     (SELECT count(*) FROM emergency_incidents WHERE status <> 'resolved') AS incidents_open,
-    (SELECT count(*) FROM support_tickets WHERE status = 'open') AS tickets_open,
+    (SELECT count(*) FROM support_tickets WHERE status = 'open') + (SELECT count(*) FROM enquiries WHERE status = 'open') AS tickets_open,
     (SELECT round(avg(stars), 2) FROM ratings r JOIN rides x ON x.id = r.ride_id AND x.passenger_id = r.rater_id) AS driver_rating`))!;
   const money = !user.permissions.has('finance.read') ? null : await rows(pool, `SELECT r.currency, coalesce(sum(p.amount_minor),0) AS transaction_minor,
       coalesce(sum((r.fare->>'commission_minor')::bigint + (r.fare->>'booking_fee_minor')::bigint - (r.fare->>'discount_minor')::bigint),0) AS platform_revenue_minor,
@@ -289,6 +290,27 @@ route({
   changed(db, 'tickets');
   return { resolved: true, refund_minor: refund };
 }));
+
+route({ method: 'get', path: '/admin/enquiries', tag: 'Website', auth: 'admin', permission: 'support.manage', summary: 'Messages from the website, grievances first', query: pageQuery.extend({ status: z.enum(['open', 'resolved']).default('open') }) }, async ({ query }) => {
+  const items = await rows(pool, `SELECT id, reference, kind, full_name, email, phone, ride_code, body, status, resolution, created_at, resolved_at FROM enquiries WHERE status = $1
+    ORDER BY (kind = 'grievance') DESC, created_at LIMIT $2 OFFSET $3`, [query.status, ...offset(query)]);
+  return new Paged(items, { page: query.page, per_page: query.per_page, total: (await one(pool, 'SELECT count(*) AS n FROM enquiries WHERE status = $1', [query.status]))!.n });
+});
+route({
+  method: 'post', path: '/admin/enquiries/:id/resolve', tag: 'Website', auth: 'admin', permission: 'support.manage', summary: 'Answer a message from the website', params: idParams,
+  description: '`emailed` is false when no email provider is set up. The sender can still read the answer on the website.',
+  body: z.object({ resolution: z.string().trim().min(3).max(4000) }),
+}, async (ctx) => {
+  const e = await tx(`admin:${ctx.user.id}`, async (db) => {
+    const done = await one(db, "UPDATE enquiries SET status = 'resolved', resolution = $2, handled_by = $3, resolved_at = now() WHERE id = $1 AND status = 'open' RETURNING id, reference, email", [ctx.params.id, ctx.body.resolution, ctx.user.id]);
+    if (!done) throw notFound('Open message');
+    await audit(db, ctx, 'enquiry.resolve', 'enquiry', done.id);
+    changed(db, 'tickets');
+    return done;
+  });
+  const recorded = await announceAnswer(e.email, e.reference);
+  return { resolved: true, emailed: recorded && !env.DEMO_MODE, email_simulated: recorded && env.DEMO_MODE };
+});
 
 route({ method: 'get', path: '/admin/incidents', tag: 'Emergency reporting', auth: 'admin', permission: 'incidents.manage', summary: 'Open and recent incidents' }, async ({ user }) =>
   (await rows(pool, `SELECT i.id, i.kind, i.note, i.status, i.created_at, i.resolved_at, ST_Y(i.position::geometry) AS lat, ST_X(i.position::geometry) AS lng, r.id AS ride_id, r.code AS ride_code, r.status AS ride_status, u.full_name AS reporter, u.phone AS reporter_phone, (i.reporter_id = r.driver_id) AS by_driver
