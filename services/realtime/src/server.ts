@@ -46,7 +46,10 @@ io.on('connection', async (socket) => {
     const p = locationSchema.safeParse(body);
     if (!p.success || now - socket.data.lastLocation < 400) { ack?.({ ok: false }); return; }
     socket.data.lastLocation = now;
-    try { ack?.({ ok: await recordLocation(userId, p.data) }); }
+    try {
+      const saved = await recordLocation(userId, p.data);   // outside the call below, which is skipped when the app wants no answer
+      ack?.({ ok: saved });
+    }
     catch (err) { log.error({ err }, 'location not saved'); ack?.({ ok: false }); }
   });
 });

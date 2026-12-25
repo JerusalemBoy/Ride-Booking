@@ -86,7 +86,7 @@ class Bot {
       this.route = block(this.position, next);
       this.travelled = 0;
     }
-    this.socket?.volatile.emit('driver:location', this.fix());
+    if (this.socket?.connected) this.socket.emit('driver:location', this.fix());
   }
 
   private async follow(path: Path): Promise<void> {
