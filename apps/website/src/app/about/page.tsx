@@ -18,7 +18,7 @@ export default function About() {
         { title: 'Working as a demonstration', body: 'The passenger app, driver app, dashboard and this website run together, with simulated drivers and payments.' },
         { title: 'Not licensed yet', body: 'Carrying passengers in India needs an aggregator licence from the state. Navuka does not have one and has carried nobody.' },
         { title: 'Starting with Bengaluru', body: 'Other cities follow when local rules, insurance and drivers are in place.' },
-      ]} /><p className="mt-10">Registered company: {company.legalName ?? <Missing what="Company" />}</p></Section>
+      ]} /><p className="mt-10">Company behind Navuka: {company.legalName ?? <Missing what="Company" />}{company.address && `, ${company.address}`}</p></Section>
     </>
   );
 }

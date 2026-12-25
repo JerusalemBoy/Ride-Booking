@@ -4,7 +4,7 @@ The public website: 20 main pages, a page per city and a blog. `npm run demo` st
 
 ## Before it goes public
 
-1. Fill in `src/lib/company.ts`: legal name, address, support contacts and grievance officer. The pages mark each missing fact.
+1. Fill in `src/lib/company.ts`: the registration number, and a named person as grievance officer (it now holds the company's name, with the support contacts). Check that the name and address match the company's registration. The pages mark each missing fact.
 2. Have a lawyer complete the privacy policy, terms, refund policy, driver terms and the grievance page. Then set `policiesApprovedOn`.
 3. Set the website values in `.env.example` where the site is built. `SITE_LIVE=true` removes the demonstration notice and lets search engines in.
 4. Read the pages again. The safety, about, questions and download pages describe a demonstration in places.

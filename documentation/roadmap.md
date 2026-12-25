@@ -11,7 +11,7 @@ The brief sets ten phases. This is where each one stands.
 | 5. Matching and live positions | Working with simulated roads | Google Maps for routes, traffic and place search |
 | 6. Fares and payments | Working with a simulated gateway | Razorpay, Stripe, real payouts, tax invoices |
 | 7. Admin dashboard | Working | Editing cities and service areas, report exports, screens for subscriptions |
-| 8. Website | Working | Company details, lawyer's review of the policies, store links, Hindi, French and German |
+| 8. Website | Working | A named person as grievance officer, lawyer's review of the policies, store links, Hindi, French and German |
 | 9. Security and tests | Partly done | Load tests, tests on phones, outside security review, automated journeys |
 | 10. Cloud and documents | Partly done | Production images, Terraform for AWS, Nginx, deployment, monitoring, backups |
 

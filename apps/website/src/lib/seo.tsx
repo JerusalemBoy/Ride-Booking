@@ -11,4 +11,4 @@ export const meta = (path: string, title: string, description: string, more: Met
 export const absolute = (path: string) => `${SITE_URL}${path === '/' ? '' : path}`;
 /** Structured data. "<" is escaped so that no text can close the script element. */
 export const JsonLd = ({ data }: { data: Record<string, unknown> }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c') }} />;
-export const organisation = { '@type': 'Organization', '@id': `${SITE_URL}/#company`, name: company.name, url: SITE_URL, logo: `${SITE_URL}/icon-512.png`, ...(company.legalName ? { legalName: company.legalName } : {}), ...(company.supportEmail ? { email: company.supportEmail } : {}) };
+export const organisation = { '@type': 'Organization', '@id': `${SITE_URL}/#company`, name: company.name, url: SITE_URL, logo: `${SITE_URL}/icon-512.png`, ...(company.legalName ? { legalName: company.legalName } : {}), ...(company.address ? { address: company.address } : {}), ...(company.supportEmail ? { email: company.supportEmail } : {}) };
