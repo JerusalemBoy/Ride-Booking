@@ -24,4 +24,4 @@ These scripts are not in the repository yet. Making them part of the checks is p
 
 ## Not tested
 
-Phones and tablets, real GPS, real maps, real payments or messages, many users at once, screen readers.
+Phones and tablets, real GPS, real routes, real payments or messages, many users at once, screen readers.

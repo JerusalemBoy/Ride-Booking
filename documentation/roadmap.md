@@ -19,8 +19,8 @@ Suggested order: phase 8 can go ahead at once. Phases 5 and 6 need accounts with
 
 ## Known limits of the working version
 
-- Phone builds have not been run on a device or an emulator. The apps were tested in a browser. The checks workflow builds an Android package.
-- The map background needs `tile.openstreetmap.org`, which was blocked where this was built, so it has not been seen. OpenStreetMap's public tiles are for light use; choose a tile provider before launch (`TILE_URL`).
+- Phone builds have not been run on a device or an emulator. The apps were tested in a browser. GitHub's checks build both Android packages without errors; iOS has not been built.
+- The map images come from OpenStreetMap's public server, which is for light use only. Choose a tile provider before launch (`TILE_URL`).
 - The Hindi text needs a review by a native speaker. Vehicle and document names, sample places and the server's own error messages are in English only.
 - Emergency alerts reach the support page of the dashboard. They do not reach the police or an ambulance, and the app says so.
 - A driver is checked by a person who looks at the uploaded documents, not by a government service.

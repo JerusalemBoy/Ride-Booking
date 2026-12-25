@@ -93,9 +93,13 @@ class _NavukaMapState extends State<NavukaMap> {
                 ),
             ],
           ),
-          const Align(
+          Align(
             alignment: Alignment.topRight,
-            child: Padding(padding: EdgeInsets.all(6), child: Text('© OpenStreetMap contributors', style: TextStyle(fontSize: 11))),
+            child: Container(
+              color: scheme.surface.withValues(alpha: .85),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              child: const Text('© OpenStreetMap contributors', style: TextStyle(fontSize: 11)),
+            ),
           ),
         ],
       ),
