@@ -1,0 +1,17 @@
+node_modules/
+.next/
+dist/
+coverage/
+.env
+.env.local
+*.log
+.dart_tool/
+build/
+.flutter-plugins*
+.idea/
+.run/
+test-results/
+playwright-report/
+next-env.d.ts
+*.tsbuildinfo
+uploads/
