@@ -36,7 +36,7 @@ const schema = z.object({
   LOCATION_FRESH_SECONDS: int.default(60),
   SCHEDULE_LEAD_SECONDS: int.default(900),
   // Demonstration
-  DEMO_DRIVERS: int.default(24),
+  DEMO_DRIVERS: z.coerce.number().int().nonnegative().default(24),
   DEMO_SPEED: int.default(6),
 }).superRefine((e, ctx) => {
   if (e.NODE_ENV === 'production' && e.DEMO_MODE) {
